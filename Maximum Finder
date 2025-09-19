@@ -1,0 +1,36 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+// Function to find the maximum element in an array
+int findMax(const std::vector<int>& arr) {
+    if (arr.empty()) {
+        // Handle the case of an empty array
+        return -1; // Or throw an exception
+    }
+    
+    int maxElement = arr[0];
+    
+    // Iterate from the second element
+    for (size_t i = 1; i < arr.size(); ++i) {
+        if (arr[i] > maxElement) {
+            maxElement = arr[i];
+        }
+    }
+    
+    return maxElement;
+}
+
+int main() {
+    // Example usage
+    std::vector<int> numbers = {10, 5, 20, 15, 30, 25};
+    int max = findMax(numbers);
+    
+    if (max != -1) {
+        std::cout << "The maximum element is: " << max << std::endl;
+    } else {
+        std::cout << "The array is empty." << std::endl;
+    }
+    
+    return 0;
+}
